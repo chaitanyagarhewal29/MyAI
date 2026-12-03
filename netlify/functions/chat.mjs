@@ -35,7 +35,7 @@ export default async (request) => {
           "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          model: "gemini-3.8-flash",
+          model: "gemini-3.5-flash-lite",
           input: message.slice(0, 8000)
         })
       }

@@ -49,17 +49,21 @@ export default async (request) => {
         { status: response.status }
       );
     }
+    
+let answer = "";
 
-    let answer = data.output_text;
+if (Array.isArray(data.steps)) {
+  answer = data.steps
+    .filter(step => step.type === "model_output")
+    .flatMap(step => step.content || [])
+    .filter(item => item.type === "text")
+    .map(item => item.text)
+    .join("\n");
+}
 
-    if (!answer && Array.isArray(data.output)) {
-      answer = data.output
-        .filter(item => item.type === "message")
-        .flatMap(item => item.content || [])
-        .filter(item => item.type === "output_text")
-        .map(item => item.text)
-        .join("\n");
-    }
+if (!answer && typeof data.output_text === "string") {
+  answer = data.output_text;
+}
 
     return Response.json({
       reply: answer || "No response received from AI."

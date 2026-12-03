@@ -4,146 +4,698 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyAI - Your Personal AI</title>
+<title>AETHER | Intelligent Companion</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0d1117;
- color:white;
- height:100vh;
- display:flex;
- flex-direction:column;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
- padding:18px;
- background:#161b22;
- border-bottom:1px solid #30363d;
- font-size:23px;
- font-weight:bold;
- color:#58a6ff;
+
+:root {
+  --purple: #a000ff;
+  --violet: #d35aff;
+  --light: #edc5ff;
+  --deep: #05000e;
 }
-header span{color:white}
-#chat{
- flex:1;
- overflow-y:auto;
- padding:20px;
- display:flex;
- flex-direction:column;
- gap:15px;
+
+body {
+  width: 100%;
+  height: 100vh;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 37%,
+      rgba(85,0,180,.32), transparent 43%),
+    radial-gradient(ellipse at 5% 45%,
+      rgba(110,0,180,.25), transparent 35%),
+    radial-gradient(ellipse at 95% 45%,
+      rgba(120,0,200,.22), transparent 35%),
+    #030009;
 }
-.msg{
- padding:13px 16px;
- border-radius:15px;
- max-width:85%;
- line-height:1.5;
- white-space:pre-wrap;
+
+/* GALAXY BACKGROUND */
+
+.galaxy {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(2px 2px at 25% 65%, #dca0ff, transparent),
+    radial-gradient(2px 2px at 75% 15%, white, transparent),
+    radial-gradient(2px 2px at 88% 50%, #d47aff, transparent),
+    radial-gradient(1px 1px at 45% 25%, white, transparent),
+    radial-gradient(2px 2px at 60% 80%, #a64aff, transparent),
+    radial-gradient(1px 1px at 15% 85%, white, transparent);
+  background-size: 190px 190px;
+  opacity: .65;
 }
-.user{
- background:#1f6feb;
- align-self:flex-end;
+
+.nebula {
+  position: fixed;
+  top: 8%;
+  left: -10%;
+  width: 120%;
+  height: 45%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 50%,
+      rgba(105,0,190,.22), transparent 25%),
+    radial-gradient(ellipse at 88% 40%,
+      rgba(130,0,220,.25), transparent 28%);
+  filter: blur(20px);
 }
-.ai{
- background:#21262d;
- align-self:flex-start;
+
+/* HEADER */
+
+header {
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  background: rgba(5,0,15,.85);
+  border-bottom: 1px solid rgba(180,50,255,.6);
+  box-shadow: 0 2px 18px rgba(145,0,255,.15);
+  position: relative;
+  z-index: 5;
 }
-#bottom{
- padding:15px;
- background:#161b22;
- display:flex;
- gap:10px;
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: white;
 }
-input{
- flex:1;
- min-width:0;
- padding:15px;
- border-radius:12px;
- border:1px solid #30363d;
- background:#0d1117;
- color:white;
- outline:none;
+
+.logo span {
+  color: #c13aff;
+  text-shadow: 0 0 15px #b000ff;
 }
-button{
- border:0;
- border-radius:12px;
- background:#238636;
- color:white;
- padding:0 20px;
- font-weight:bold;
- cursor:pointer;
+
+.status {
+  font-size: 11px;
+  color: #40ffb8;
+  letter-spacing: 1px;
 }
-.welcome{
- text-align:center;
- margin:auto;
- color:#c9d1d9;
+
+.status::before {
+  content: "● ";
+}
+
+/* MAIN */
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding: 5px 15px 0;
+}
+
+.hero {
+  text-align: center;
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 9vw, 82px);
+  font-weight: 300;
+  letter-spacing: 10px;
+  color: #f5e5ff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #d85aff,
+    0 0 25px #a000ff,
+    0 0 55px #7900ff;
+}
+
+.hero p {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #e8c4ff;
+  margin-top: 1px;
+}
+
+/* HOLOGRAPHIC CORE AREA */
+
+.orb-area {
+  width: 100%;
+  max-width: 650px;
+  height: 250px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -2px auto -3px;
+}
+
+/* CENTRAL ENERGY CORE */
+
+.energy-core {
+  width: 155px;
+  height: 155px;
+  position: relative;
+  z-index: 3;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(circle,
+      rgba(225,120,255,.38) 0%,
+      rgba(145,0,255,.24) 35%,
+      rgba(65,0,130,.14) 65%,
+      transparent 75%);
+
+  border: 2px solid rgba(205,105,255,.7);
+
+  box-shadow:
+    0 0 12px #a000ff,
+    0 0 28px rgba(170,0,255,.8),
+    0 0 60px rgba(120,0,255,.45),
+    inset 0 0 30px rgba(200,80,255,.45);
+}
+
+.energy-core::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(224,155,255,.8);
+  box-shadow:
+    0 0 12px rgba(190,60,255,.8),
+    inset 0 0 18px rgba(180,0,255,.45);
+}
+
+.energy-core::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(190,70,255,.55);
+  box-shadow: 0 0 18px rgba(145,0,255,.4);
+}
+
+/* BRIGHT CENTER */
+
+.core-light {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  z-index: 4;
+
+  background:
+    radial-gradient(circle at 50% 45%,
+      #ffffff 0%,
+      #fff1ff 12%,
+      #e7a4ff 27%,
+      #b83aff 48%,
+      #6800c8 75%,
+      #17002e 100%);
+
+  box-shadow:
+    0 0 15px #e9aaff,
+    0 0 35px #b000ff,
+    0 0 65px rgba(145,0,255,.9);
+}
+
+/* STATIC ORBITAL RINGS */
+
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(198,80,255,.75);
+  box-shadow:
+    0 0 8px rgba(180,0,255,.5),
+    inset 0 0 8px rgba(180,0,255,.15);
+}
+
+.orbit-one {
+  width: 510px;
+  height: 105px;
+  transform: rotate(-7deg);
+  border-top-color: #e4a0ff;
+  border-bottom-color: rgba(160,0,255,.5);
+}
+
+.orbit-two {
+  width: 390px;
+  height: 90px;
+  transform: rotate(8deg);
+  border-left-color: rgba(180,50,255,.8);
+  border-right-color: rgba(220,130,255,.9);
+}
+
+.orbit-three {
+  width: 250px;
+  height: 175px;
+  transform: rotate(58deg);
+  border-color: rgba(175,60,255,.55);
+}
+
+.orbit-four {
+  width: 180px;
+  height: 180px;
+  border-color: rgba(210,125,255,.38);
+}
+
+/* PLANETARY HORIZON */
+
+.horizon {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 72px;
+  border-radius: 50% 50% 0 0;
+  z-index: 1;
+
+  border-top: 3px solid #bf5aff;
+
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(160,0,255,.4),
+      rgba(60,0,100,.18) 50%,
+      transparent 75%);
+
+  box-shadow:
+    0 -5px 15px #a000ff,
+    0 -15px 35px rgba(150,0,255,.4),
+    inset 0 10px 30px rgba(130,0,255,.18);
+}
+
+.horizon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 25%;
+  width: 50%;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(160,0,255,.3);
+  filter: blur(14px);
+}
+
+/* CHAT PANEL */
+
+#chat {
+  width: 100%;
+  max-width: 1140px;
+  flex: 1;
+  min-height: 65px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+
+  border: 1px solid rgba(185,60,255,.8);
+  border-radius: 19px;
+
+  background:
+    linear-gradient(130deg,
+      rgba(17,3,39,.92),
+      rgba(5,0,19,.92));
+
+  box-shadow:
+    0 0 18px rgba(160,0,255,.3),
+    0 0 40px rgba(120,0,255,.13),
+    inset 0 0 25px rgba(130,0,255,.1);
+  backdrop-filter: blur(12px);
+}
+
+.welcome {
+  margin: auto 0;
+  padding: 0 5px;
+  text-align: left;
+  color: #e5d8f7;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.welcome h2 {
+  font-size: 20px;
+  color: white;
+  margin-bottom: 3px;
+}
+
+.welcome h2 span {
+  color: #d65aff;
+  text-shadow: 0 0 12px #b000ff;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#6500a8,#a000e8);
+  border: 1px solid #d36aff;
+}
+
+.ai {
+  align-self: flex-start;
+  background: rgba(45,12,76,.9);
+  border: 1px solid rgba(188,85,255,.6);
+}
+
+/* INPUT */
+
+#bottom {
+  width: 100%;
+  max-width: 1140px;
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px 19px;
+  border: 1px solid #a800ff;
+  border-radius: 15px;
+  outline: none;
+  background: rgba(7,0,20,.95);
+  color: white;
+  font-size: 15px;
+  box-shadow: 0 0 12px rgba(160,0,255,.18);
+}
+
+input::placeholder {
+  color: #c6a3e2;
+}
+
+input:focus {
+  border-color: #df9aff;
+  box-shadow: 0 0 20px rgba(180,0,255,.35);
+}
+
+button {
+  padding: 0 25px;
+  border-radius: 15px;
+  border: 1px solid #e2a0ff;
+  background: linear-gradient(135deg,#7100d1,#bd25ff);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow:
+    0 0 12px rgba(170,0,255,.8),
+    inset 0 0 10px rgba(255,255,255,.15);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+/* FOOTER */
+
+footer {
+  flex-shrink: 0;
+  padding: 6px 5px 13px;
+  text-align: center;
+  color: #e0c0ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #a000ff;
+  position: relative;
+  z-index: 2;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+  header {
+    height: 58px;
+    padding: 0 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: 7px;
+  }
+
+  .hero p {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .orb-area {
+    height: 190px;
+  }
+
+  .energy-core {
+    width: 130px;
+    height: 130px;
+  }
+
+  .core-light {
+    width: 48px;
+    height: 48px;
+  }
+
+  .orbit-one {
+    width: 340px;
+    height: 75px;
+  }
+
+  .orbit-two {
+    width: 280px;
+    height: 70px;
+  }
+
+  .orbit-three {
+    width: 175px;
+    height: 135px;
+  }
+
+  .orbit-four {
+    width: 150px;
+    height: 150px;
+  }
+
+  #chat {
+    padding: 14px;
+  }
+
+  #bottom {
+    gap: 7px;
+  }
+
+  input {
+    padding: 14px 11px;
+    font-size: 13px;
+  }
+
+  button {
+    padding: 0 17px;
+    font-size: 13px;
+  }
+
+  footer {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+@media(max-height:700px) {
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .orb-area {
+    height: 155px;
+  }
+
+  .energy-core {
+    transform: scale(.78);
+  }
 }
 </style>
 </head>
+
 <body>
-<header>✨ My<span>AI</span></header>
 
-<div id="chat">
- <div class="welcome">
-  <h1>Welcome to MyAI</h1>
-  <p>Your personal AI assistant.</p>
-  <p>Ask me anything!</p>
- </div>
-</div>
+<div class="galaxy"></div>
+<div class="nebula"></div>
 
-<div id="bottom">
- <input id="message" placeholder="Message MyAI..." />
- <button onclick="sendMessage()">Send</button>
-</div>
+<header>
+  <div class="logo">MY<span>AI</span></div>
+  <div class="status">SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>AETHER</h1>
+    <p>YOUR INTELLIGENT COMPANION</p>
+  </section>
+
+  <!-- PURPLE HOLOGRAPHIC ENERGY CORE -->
+
+  <section class="orb-area">
+
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="orbit orbit-three"></div>
+    <div class="orbit orbit-four"></div>
+
+    <div class="energy-core">
+      <div class="core-light"></div>
+    </div>
+
+    <div class="horizon"></div>
+
+  </section>
+
+  <!-- CHAT -->
+
+  <div id="chat">
+
+    <div class="welcome">
+      <h2>Welcome to <span>AETHER</span> ✨</h2>
+      Your personal AI assistant.<br>
+      Ask anything. Explore everything.
+    </div>
+
+  </div>
+
+  <!-- MESSAGE INPUT -->
+
+  <div id="bottom">
+
+    <input
+      id="message"
+      type="text"
+      placeholder="Message AETHER..."
+      autocomplete="off"
+    >
+
+    <button id="sendBtn" onclick="sendMessage()">
+      Send
+    </button>
+
+  </div>
+
+</main>
+
+<footer>
+  POWERED BY INTELLIGENCE • AETHER AI
+</footer>
+
+<!-- ORIGINAL NETLIFY AI CONNECTION -->
 
 <script>
-async function sendMessage(){
- const input=document.getElementById("message");
- const chat=document.getElementById("chat");
- const msg=input.value.trim();
 
- if(!msg)return;
+async function sendMessage() {
 
- const welcome=chat.querySelector(".welcome");
- if(welcome)welcome.remove();
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const button = document.getElementById("sendBtn");
 
- const user=document.createElement("div");
- user.className="msg user";
- user.textContent=msg;
- chat.appendChild(user);
+  const msg = input.value.trim();
 
- input.value="";
+  if (!msg || button.disabled) return;
 
- const ai=document.createElement("div");
- ai.className="msg ai";
- ai.textContent="Thinking...";
- chat.appendChild(ai);
+  const welcome = chat.querySelector(".welcome");
+  if (welcome) welcome.remove();
 
- chat.scrollTop=chat.scrollHeight;
+  const user = document.createElement("div");
+  user.className = "msg user";
+  user.textContent = msg;
 
- try {
-   const response=await fetch("/.netlify/functions/chat",{
-     method:"POST",
-     headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({message:msg})
-   });
+  chat.appendChild(user);
 
-   const data=await response.json();
+  input.value = "";
+  input.disabled = true;
+  button.disabled = true;
 
-   if(!response.ok) throw new Error(data.error || "AI error");
+  const ai = document.createElement("div");
+  ai.className = "msg ai";
+  ai.textContent = "AETHER is thinking...";
 
-   ai.textContent=data.reply || "No reply received.";
+  chat.appendChild(ai);
+  chat.scrollTop = chat.scrollHeight;
 
- } catch(error) {
-   ai.textContent="AI connection failed: "+error.message;
-   console.error(error);
- }
+  try {
 
- chat.scrollTop=chat.scrollHeight;
+    const response = await fetch(
+      "/.netlify/functions/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: msg
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI error");
+    }
+
+    ai.textContent = data.reply || "No reply received.";
+
+  } catch (error) {
+
+    ai.textContent = "AI connection failed: " + error.message;
+    console.error(error);
+
+  } finally {
+
+    input.disabled = false;
+    button.disabled = false;
+    input.focus();
+    chat.scrollTop = chat.scrollHeight;
+
+  }
 }
-document.getElementById("message").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+
+document.getElementById("message")
+.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    sendMessage();
+  }
 });
+
 </script>
+
 </body>
 </html>
+

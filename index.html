@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AETHER 3.0 | MyAI</title>
+<title>AETHER 5.0 | MyAI</title>
 
 <style>
 *{box-sizing:border-box}
@@ -22,6 +22,7 @@ body{
  flex-direction:column;
  overflow:hidden;
  position:relative;
+ isolation:isolate;
 }
 
 body:before{
@@ -39,20 +40,63 @@ body:before{
  radial-gradient(1px 1px at 20% 90%,#d9a8ff 50%,transparent);
  background-size:300px 300px;
  z-index:-1;
+ animation:starDrift 65s linear infinite;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:-25%;
+ z-index:-2;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 40%,rgba(126,34,206,.30),transparent 38%),
+ radial-gradient(ellipse at 75% 60%,rgba(147,51,234,.24),transparent 40%),
+ radial-gradient(ellipse at 50% 15%,rgba(192,132,252,.16),transparent 35%),
+ radial-gradient(ellipse at 35% 85%,rgba(88,28,135,.25),transparent 40%);
+ filter:blur(45px);
+ animation:aetherWaveFlow 28s ease-in-out infinite alternate;
+}
+
+@keyframes aetherWaveFlow{
+ 0%{transform:translate3d(-3%,-2%,0) scale(1)}
+ 50%{transform:translate3d(3%,2%,0) scale(1.08)}
+ 100%{transform:translate3d(-1%,3%,0) scale(1.04)}
+}
+
+@keyframes starDrift{
+ from{background-position:0 0}
+ to{background-position:300px 600px}
 }
 
 header{
- padding:18px 22px;
- font-size:21px;
- font-weight:bold;
- letter-spacing:4px;
- color:#d9a8ff;
+ padding:15px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
  border-bottom:1px solid #a64dff35;
  background:#10091bc9;
  backdrop-filter:blur(15px);
 }
 
-header span{color:white}
+.logo{
+ font-size:20px;
+ font-weight:bold;
+ letter-spacing:3px;
+ color:#d9a8ff;
+}
+
+.logo span{color:white}
+
+.header-actions{
+ display:flex;
+ gap:7px;
+}
+
+.small-btn{
+ padding:9px 11px;
+ font-size:12px;
+}
 
 #main{
  flex:1;
@@ -61,7 +105,7 @@ header span{color:white}
  display:flex;
  flex-direction:column;
  align-items:center;
- padding:20px 15px;
+ padding:18px 15px;
 }
 
 #hero{
@@ -69,7 +113,7 @@ header span{color:white}
  display:flex;
  flex-direction:column;
  align-items:center;
- padding:5px 0 20px;
+ padding:5px 0 15px;
 }
 
 .orb-area{
@@ -139,7 +183,7 @@ header span{color:white}
 
 .tagline{
  color:#bda4d4;
- font-size:12px;
+ font-size:11px;
  letter-spacing:3px;
  margin-top:9px;
  text-align:center;
@@ -160,9 +204,7 @@ header span{color:white}
  padding:12px;
 }
 
-.welcome h2{
- font-weight:400;
-}
+.welcome h2{font-weight:400}
 
 .msg{
  padding:13px 16px;
@@ -171,6 +213,7 @@ header span{color:white}
  line-height:1.55;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
+ position:relative;
 }
 
 .user{
@@ -180,14 +223,58 @@ header span{color:white}
 }
 
 .ai{
- background:#211333dd;
+ background:#211333ee;
  border:1px solid #a855f755;
  align-self:flex-start;
+ padding-bottom:34px;
+}
+
+.copy-btn{
+ position:absolute;
+ bottom:6px;
+ right:9px;
+ background:transparent;
+ border:0;
+ color:#d8b4fe;
+ padding:4px 7px;
+ font-size:11px;
+}
+
+.typing{
+ display:flex;
+ gap:5px;
+ align-items:center;
+ height:18px;
+}
+
+.typing span{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#d8b4fe;
+ animation:typing 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+
+@keyframes typing{
+ 0%,60%,100%{transform:translateY(0);opacity:.4}
+ 30%{transform:translateY(-5px);opacity:1}
+}
+
+#status{
+ text-align:center;
+ color:#c084fc;
+ font-size:11px;
+ letter-spacing:2px;
+ padding:8px;
+ background:#10091beF;
 }
 
 #bottom{
  width:100%;
- padding:13px;
+ padding:12px;
  display:flex;
  gap:8px;
  align-items:center;
@@ -223,15 +310,75 @@ button{
 }
 
 button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-#status{
- text-align:center;
- color:#c084fc;
- font-size:11px;
- letter-spacing:2px;
- padding:7px;
- background:#10091beF;
+/* HISTORY PANEL */
+
+#historyPanel{
+ position:fixed;
+ top:0;
+ left:0;
+ bottom:0;
+ width:min(310px,85vw);
+ z-index:10;
+ background:#10091bf5;
+ border-right:1px solid #a855f755;
+ backdrop-filter:blur(20px);
+ padding:18px;
+ transform:translateX(-105%);
+ transition:transform .3s ease;
+ overflow-y:auto;
 }
+
+#historyPanel.open{transform:translateX(0)}
+
+.history-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+
+.history-head h3{
+ color:#d8b4fe;
+ letter-spacing:2px;
+ font-size:15px;
+}
+
+.history-item{
+ width:100%;
+ text-align:left;
+ margin:5px 0;
+ background:#211333;
+ border:1px solid #a855f733;
+ padding:12px;
+ font-size:13px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+
+.history-item.active{
+ border-color:#c084fc;
+ background:#39204f;
+}
+
+.history-empty{
+ color:#a995bb;
+ font-size:13px;
+ text-align:center;
+ padding:20px 5px;
+}
+
+#overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:9;
+}
+
+#overlay.show{display:block}
 
 @media(max-width:500px){
  .orb-area{width:200px;height:200px}
@@ -241,65 +388,36 @@ button:active{transform:scale(.96)}
  .orbit.three{width:155px;height:155px}
  .brand{font-size:29px}
  #bottom{padding:9px;gap:6px}
- button{padding:12px 10px}
-}
- 
-/* AETHER - RELAXING PURPLE WAVE BACKGROUND */
-
-body {
-    isolation: isolate;
+ #bottom button{padding:12px 9px}
+ .header-actions button{padding:8px}
 }
 
-/* Flowing purple nebula */
-body::after {
-    content: "";
-    position: fixed;
-    inset: -25%;
-    z-index: -2;
-    pointer-events: none;
-
-    background:
-        radial-gradient(ellipse at 20% 40%,
-            rgba(126, 34, 206, 0.30), transparent 38%),
-        radial-gradient(ellipse at 75% 60%,
-            rgba(147, 51, 234, 0.24), transparent 40%),
-        radial-gradient(ellipse at 50% 15%,
-            rgba(192, 132, 252, 0.16), transparent 35%),
-        radial-gradient(ellipse at 35% 85%,
-            rgba(88, 28, 135, 0.25), transparent 40%);
-
-    filter: blur(45px);
-    animation: aetherWaveFlow 28s ease-in-out infinite alternate;
-}
-
-/* Slow cosmic movement */
-@keyframes aetherWaveFlow {
-    0% {
-        transform: translate3d(-3%, -2%, 0) scale(1);
-    }
-    50% {
-        transform: translate3d(3%, 2%, 0) scale(1.08);
-    }
-    100% {
-        transform: translate3d(-1%, 3%, 0) scale(1.04);
-    }
-}
-
-/* Respect reduced motion settings */
-@media (prefers-reduced-motion: reduce) {
-    body::after {
-        animation: none;
-    }
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after{animation:none}
 }
 </style>
 </head>
 
 <body>
 
-<header>MY<span>AI</span> <span style="color:#c084fc">/ AETHER</span></header>
+<header>
+ <div class="logo">MY<span>AI</span> <span style="color:#c084fc">/ AETHER</span></div>
+ <div class="header-actions">
+  <button class="small-btn" onclick="toggleHistory()">☰ History</button>
+  <button class="small-btn" onclick="newChat()">＋ New</button>
+ </div>
+</header>
+
+<div id="historyPanel">
+ <div class="history-head">
+  <h3>CHAT HISTORY</h3>
+  <button onclick="toggleHistory()">✕</button>
+ </div>
+ <div id="historyList"></div>
+</div>
+<div id="overlay" onclick="toggleHistory()"></div>
 
 <div id="main">
-
  <section id="hero">
   <div class="orb-area">
    <div class="orbit"></div>
@@ -307,44 +425,180 @@ body::after {
    <div class="orbit three"></div>
    <div class="core"></div>
   </div>
-
   <h1 class="brand">AETHER</h1>
   <div class="tagline">YOUR PERSONAL AI INTELLIGENCE</div>
  </section>
 
- <div id="chat">
-  <div class="welcome">
-   <h2>Welcome back.</h2>
-   <p>I am AETHER. How can I help you today?</p>
-  </div>
- </div>
-
+ <div id="chat"></div>
 </div>
 
 <div id="status">AETHER SYSTEM READY</div>
 
 <div id="bottom">
- <input id="message" placeholder="Talk to AETHER..." />
+ <input id="message" placeholder="Talk to AETHER..." autocomplete="off">
  <button onclick="startListening()" title="Voice input">🎙️</button>
- <button onclick="sendMessage()">Send</button>
+ <button id="sendBtn" onclick="sendMessage()">Send</button>
  <button onclick="stopVoice()" title="Stop voice">⏹️</button>
 </div>
 
 <script>
+const STORAGE_KEY = "aether_chat_history_v5";
+
+let conversations = [];
+let currentId = null;
 let recognition;
 let isListening = false;
+let sending = false;
 
-function speak(text){
- if(!("speechSynthesis" in window)) return;
+const chat = document.getElementById("chat");
+const main = document.getElementById("main");
+const input = document.getElementById("message");
+const statusBox = document.getElementById("status");
 
- window.speechSynthesis.cancel();
+function saveHistory(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(conversations));
+ }catch(error){
+  console.error("History could not be saved",error);
+ }
+}
 
- const speech = new SpeechSynthesisUtterance(text);
- speech.lang = "en-IN";
- speech.rate = 1;
- speech.pitch = 1;
+function createConversation(){
+ return {
+  id:Date.now().toString(),
+  title:"New conversation",
+  messages:[]
+ };
+}
 
- window.speechSynthesis.speak(speech);
+function getCurrent(){
+ return conversations.find(c=>c.id===currentId);
+}
+
+function loadHistory(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   conversations=JSON.parse(saved);
+   if(!Array.isArray(conversations)) conversations=[];
+  }
+ }catch(error){
+  conversations=[];
+ }
+
+ if(conversations.length){
+  currentId=conversations[0].id;
+ }else{
+  const first=createConversation();
+  conversations.unshift(first);
+  currentId=first.id;
+  saveHistory();
+ }
+
+ renderChat();
+ renderHistory();
+}
+
+function renderChat(){
+ chat.innerHTML="";
+ const conversation=getCurrent();
+
+ if(!conversation || !conversation.messages.length){
+  const welcome=document.createElement("div");
+  welcome.className="welcome";
+
+  const heading=document.createElement("h2");
+  heading.textContent="Welcome back.";
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent="I am AETHER. How can I help you today?";
+
+  welcome.append(heading,paragraph);
+  chat.appendChild(welcome);
+ }else{
+  conversation.messages.forEach(message=>{
+   addMessageElement(message.role,message.text,false);
+  });
+ }
+
+ main.scrollTop=main.scrollHeight;
+}
+
+function addMessageElement(role,text,showCopy=true){
+ const element=document.createElement("div");
+ element.className="msg "+role;
+ element.textContent=text;
+
+ if(role==="ai" && showCopy){
+  const copy=document.createElement("button");
+  copy.className="copy-btn";
+  copy.textContent="Copy";
+
+  copy.onclick=async function(){
+   try{
+    await navigator.clipboard.writeText(text);
+    copy.textContent="Copied!";
+    setTimeout(()=>copy.textContent="Copy",1500);
+   }catch(error){
+    copy.textContent="Copy unavailable";
+   }
+  };
+
+  element.appendChild(copy);
+ }
+
+ chat.appendChild(element);
+ return element;
+}
+
+function renderHistory(){
+ const list=document.getElementById("historyList");
+ list.innerHTML="";
+
+ if(!conversations.length){
+  list.innerHTML='<div class="history-empty">No saved chats yet.</div>';
+  return;
+ }
+
+ conversations.forEach(conversation=>{
+  const button=document.createElement("button");
+  button.className="history-item"+
+   (conversation.id===currentId?" active":"");
+
+  button.textContent=conversation.title || "New conversation";
+
+  button.onclick=function(){
+   currentId=conversation.id;
+   renderChat();
+   renderHistory();
+   toggleHistory();
+  };
+
+  list.appendChild(button);
+ });
+}
+
+function toggleHistory(){
+ document.getElementById("historyPanel").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+
+function newChat(){
+ if(sending) return;
+
+ const conversation=createConversation();
+ conversations.unshift(conversation);
+ currentId=conversation.id;
+
+ saveHistory();
+ renderChat();
+ renderHistory();
+
+ if(document.getElementById("historyPanel").classList.contains("open")){
+  toggleHistory();
+ }
+
+ input.focus();
 }
 
 function stopVoice(){
@@ -356,15 +610,26 @@ function stopVoice(){
   recognition.stop();
  }
 
- document.getElementById("status").textContent =
- "AETHER SYSTEM READY";
+ statusBox.textContent="AETHER SYSTEM READY";
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)) return;
+
+ window.speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-IN";
+ speech.rate=1;
+ speech.pitch=1;
+
+ window.speechSynthesis.speak(speech);
 }
 
 function startListening(){
-
- const SpeechRecognition =
- window.SpeechRecognition ||
- window.webkitSpeechRecognition;
+ const SpeechRecognition=
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
  if(!SpeechRecognition){
   alert("Voice input is not supported. Please use Chrome.");
@@ -376,34 +641,29 @@ function startListening(){
   return;
  }
 
- recognition = new SpeechRecognition();
- recognition.lang = "en-IN";
- recognition.interimResults = false;
- recognition.continuous = false;
+ recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.interimResults=false;
+ recognition.continuous=false;
 
- recognition.onstart = function(){
-  isListening = true;
-  document.getElementById("status").textContent =
-  "LISTENING...";
+ recognition.onstart=function(){
+  isListening=true;
+  statusBox.textContent="LISTENING...";
  };
 
- recognition.onresult = function(event){
-  const transcript = event.results[0][0].transcript;
-  document.getElementById("message").value = transcript;
+ recognition.onresult=function(event){
+  input.value=event.results[0][0].transcript;
   sendMessage();
  };
 
- recognition.onerror = function(){
-  document.getElementById("status").textContent =
-  "VOICE INPUT ERROR";
+ recognition.onerror=function(){
+  statusBox.textContent="VOICE INPUT ERROR";
  };
 
- recognition.onend = function(){
-  isListening = false;
-
-  if(document.getElementById("status").textContent === "LISTENING..."){
-   document.getElementById("status").textContent =
-   "AETHER SYSTEM READY";
+ recognition.onend=function(){
+  isListening=false;
+  if(statusBox.textContent==="LISTENING..."){
+   statusBox.textContent="AETHER SYSTEM READY";
   }
  };
 
@@ -411,37 +671,43 @@ function startListening(){
 }
 
 async function sendMessage(){
+ const msg=input.value.trim();
 
- const input = document.getElementById("message");
- const chat = document.getElementById("chat");
- const main = document.getElementById("main");
- const msg = input.value.trim();
+ if(!msg || sending) return;
 
- if(!msg) return;
+ const conversation=getCurrent();
+ if(!conversation) return;
 
- const welcome = chat.querySelector(".welcome");
- if(welcome) welcome.remove();
+ sending=true;
+ document.getElementById("sendBtn").disabled=true;
 
- const user = document.createElement("div");
- user.className = "msg user";
- user.textContent = msg;
- chat.appendChild(user);
+ if(!conversation.messages.length){
+  conversation.title=msg.length>32?msg.slice(0,32)+"...":msg;
+ }
 
- input.value = "";
+ conversation.messages.push({
+  role:"user",
+  text:msg
+ });
 
- const ai = document.createElement("div");
- ai.className = "msg ai";
- ai.textContent = "AETHER is thinking...";
- chat.appendChild(ai);
+ addMessageElement("user",msg,false);
+ input.value="";
 
- main.scrollTop = main.scrollHeight;
+ const aiElement=document.createElement("div");
+ aiElement.className="msg ai";
 
- document.getElementById("status").textContent =
- "PROCESSING REQUEST...";
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.innerHTML="<span></span><span></span><span></span>";
+ aiElement.appendChild(typing);
+
+ chat.appendChild(aiElement);
+ main.scrollTop=main.scrollHeight;
+
+ statusBox.textContent="PROCESSING REQUEST...";
 
  try{
-
-  const response = await fetch(
+  const response=await fetch(
    "/.netlify/functions/chat",
    {
     method:"POST",
@@ -452,44 +718,67 @@ async function sendMessage(){
    }
   );
 
-  const data = await response.json();
+  const data=await response.json();
 
   if(!response.ok){
    throw new Error(data.error || "AI error");
   }
 
-  const reply = data.reply || "No reply received.";
+  const reply=data.reply || "No reply received.";
 
-  ai.textContent = reply;
+  aiElement.textContent=reply;
 
+  const copy=document.createElement("button");
+  copy.className="copy-btn";
+  copy.textContent="Copy";
+
+  copy.onclick=async function(){
+   try{
+    await navigator.clipboard.writeText(reply);
+    copy.textContent="Copied!";
+    setTimeout(()=>copy.textContent="Copy",1500);
+   }catch(error){
+    copy.textContent="Copy unavailable";
+   }
+  };
+
+  aiElement.appendChild(copy);
+
+  conversation.messages.push({
+   role:"ai",
+   text:reply
+  });
+
+  saveHistory();
+  renderHistory();
   speak(reply);
 
-  document.getElementById("status").textContent =
-  "AETHER SYSTEM READY";
+  statusBox.textContent="AETHER SYSTEM READY";
 
  }catch(error){
-
-  ai.textContent =
-  "AI connection failed: " + error.message;
-
-  document.getElementById("status").textContent =
-  "CONNECTION ERROR";
-
+  aiElement.textContent="AI connection failed: "+error.message;
+  statusBox.textContent="CONNECTION ERROR";
   console.error(error);
+ }finally{
+  sending=false;
+  document.getElementById("sendBtn").disabled=false;
+  saveHistory();
+  main.scrollTop=main.scrollHeight;
+  input.focus();
  }
-
- main.scrollTop = main.scrollHeight;
 }
 
-document.getElementById("message")
-.addEventListener("keydown",function(e){
- if(e.key === "Enter"){
+input.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
   sendMessage();
  }
 });
+
+loadHistory();
 </script>
 
 </body>
 </html>
+
 
 

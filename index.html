@@ -97,7 +97,7 @@ button{
 </div>
 
 <script>
-function sendMessage(){
+async function sendMessage(){
  const input=document.getElementById("message");
  const chat=document.getElementById("chat");
  const msg=input.value.trim();
@@ -112,12 +112,33 @@ function sendMessage(){
  user.textContent=msg;
  chat.appendChild(user);
 
+ input.value="";
+
  const ai=document.createElement("div");
  ai.className="msg ai";
- ai.textContent="Hello! I'm MyAI. My AI brain is not connected yet. Soon I'll be able to answer your questions!";
+ ai.textContent="Thinking...";
  chat.appendChild(ai);
 
- input.value="";
+ chat.scrollTop=chat.scrollHeight;
+
+ try {
+   const response=await fetch("/.netlify/functions/chat",{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({message:msg})
+   });
+
+   const data=await response.json();
+
+   if(!response.ok) throw new Error(data.error || "AI error");
+
+   ai.textContent=data.reply || "No reply received.";
+
+ } catch(error) {
+   ai.textContent="AI connection failed: "+error.message;
+   console.error(error);
+ }
+
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById("message").addEventListener("keydown",e=>{

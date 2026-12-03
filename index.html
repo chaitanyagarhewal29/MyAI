@@ -4,698 +4,444 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AETHER | Intelligent Companion</title>
+<title>AETHER 3.0 | MyAI</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at 50% 35%,#35105d 0%,transparent 38%),
+ radial-gradient(ellipse at 15% 75%,#210d3b 0%,transparent 45%),
+ linear-gradient(145deg,#080411,#10071e 55%,#080411);
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ position:relative;
 }
 
-:root {
-  --purple: #a000ff;
-  --violet: #d35aff;
-  --light: #edc5ff;
-  --deep: #05000e;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.65;
+ background-image:
+ radial-gradient(2px 2px at 10% 20%,white 50%,transparent),
+ radial-gradient(2px 2px at 80% 15%,#d9a8ff 50%,transparent),
+ radial-gradient(1px 1px at 35% 65%,white 50%,transparent),
+ radial-gradient(2px 2px at 70% 80%,#c77dff 50%,transparent),
+ radial-gradient(1px 1px at 90% 45%,white 50%,transparent),
+ radial-gradient(1px 1px at 20% 90%,#d9a8ff 50%,transparent);
+ background-size:300px 300px;
+ z-index:-1;
 }
 
-body {
-  width: 100%;
-  height: 100vh;
-  min-height: 580px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(ellipse at 50% 37%,
-      rgba(85,0,180,.32), transparent 43%),
-    radial-gradient(ellipse at 5% 45%,
-      rgba(110,0,180,.25), transparent 35%),
-    radial-gradient(ellipse at 95% 45%,
-      rgba(120,0,200,.22), transparent 35%),
-    #030009;
+header{
+ padding:18px 22px;
+ font-size:21px;
+ font-weight:bold;
+ letter-spacing:4px;
+ color:#d9a8ff;
+ border-bottom:1px solid #a64dff35;
+ background:#10091bc9;
+ backdrop-filter:blur(15px);
 }
 
-/* GALAXY BACKGROUND */
+header span{color:white}
 
-.galaxy {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(2px 2px at 10% 20%, white, transparent),
-    radial-gradient(2px 2px at 25% 65%, #dca0ff, transparent),
-    radial-gradient(2px 2px at 75% 15%, white, transparent),
-    radial-gradient(2px 2px at 88% 50%, #d47aff, transparent),
-    radial-gradient(1px 1px at 45% 25%, white, transparent),
-    radial-gradient(2px 2px at 60% 80%, #a64aff, transparent),
-    radial-gradient(1px 1px at 15% 85%, white, transparent);
-  background-size: 190px 190px;
-  opacity: .65;
+#main{
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding:20px 15px;
 }
 
-.nebula {
-  position: fixed;
-  top: 8%;
-  left: -10%;
-  width: 120%;
-  height: 45%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 12% 50%,
-      rgba(105,0,190,.22), transparent 25%),
-    radial-gradient(ellipse at 88% 40%,
-      rgba(130,0,220,.25), transparent 28%);
-  filter: blur(20px);
+#hero{
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding:5px 0 20px;
 }
 
-/* HEADER */
-
-header {
-  height: 68px;
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 28px;
-  background: rgba(5,0,15,.85);
-  border-bottom: 1px solid rgba(180,50,255,.6);
-  box-shadow: 0 2px 18px rgba(145,0,255,.15);
-  position: relative;
-  z-index: 5;
+.orb-area{
+ width:230px;
+ height:230px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:5px auto 12px;
 }
 
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: white;
+.orbit{
+ position:absolute;
+ width:210px;
+ height:75px;
+ border:1px solid #c084fc99;
+ border-radius:50%;
+ transform:rotate(-28deg);
+ box-shadow:0 0 12px #a855f755;
 }
 
-.logo span {
-  color: #c13aff;
-  text-shadow: 0 0 15px #b000ff;
+.orbit.two{
+ width:205px;
+ height:90px;
+ transform:rotate(28deg);
+ border-color:#d8b4fe77;
 }
 
-.status {
-  font-size: 11px;
-  color: #40ffb8;
-  letter-spacing: 1px;
+.orbit.three{
+ width:175px;
+ height:175px;
+ border-color:#9333ea55;
 }
 
-.status::before {
-  content: "● ";
+.core{
+ width:125px;
+ height:125px;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 35% 30%,#f1d5ff,#c084fc 20%,#7e22ce 48%,#260743 78%);
+ box-shadow:
+ 0 0 25px #c084fc,
+ 0 0 65px #9333ea,
+ 0 0 110px #6b21a8;
+ border:2px solid #e9d5ff;
+ position:relative;
 }
 
-/* MAIN */
-
-main {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  z-index: 2;
-  padding: 5px 15px 0;
+.core:after{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border-radius:50%;
+ border:1px solid #ffffff70;
 }
 
-.hero {
-  text-align: center;
-  width: 100%;
-  flex-shrink: 0;
-  position: relative;
+.brand{
+ text-align:center;
+ font-size:35px;
+ letter-spacing:9px;
+ font-weight:700;
+ color:#ead5ff;
+ text-shadow:0 0 18px #c084fc;
+ margin:0;
 }
 
-.hero h1 {
-  font-size: clamp(48px, 9vw, 82px);
-  font-weight: 300;
-  letter-spacing: 10px;
-  color: #f5e5ff;
-  text-shadow:
-    0 0 5px #fff,
-    0 0 12px #d85aff,
-    0 0 25px #a000ff,
-    0 0 55px #7900ff;
+.tagline{
+ color:#bda4d4;
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:9px;
+ text-align:center;
 }
 
-.hero p {
-  font-size: 11px;
-  letter-spacing: 5px;
-  color: #e8c4ff;
-  margin-top: 1px;
+#chat{
+ width:100%;
+ max-width:650px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:15px 0;
 }
 
-/* HOLOGRAPHIC CORE AREA */
-
-.orb-area {
-  width: 100%;
-  max-width: 650px;
-  height: 250px;
-  flex-shrink: 0;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: -2px auto -3px;
+.welcome{
+ text-align:center;
+ color:#d8c5ee;
+ padding:12px;
 }
 
-/* CENTRAL ENERGY CORE */
-
-.energy-core {
-  width: 155px;
-  height: 155px;
-  position: relative;
-  z-index: 3;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background:
-    radial-gradient(circle,
-      rgba(225,120,255,.38) 0%,
-      rgba(145,0,255,.24) 35%,
-      rgba(65,0,130,.14) 65%,
-      transparent 75%);
-
-  border: 2px solid rgba(205,105,255,.7);
-
-  box-shadow:
-    0 0 12px #a000ff,
-    0 0 28px rgba(170,0,255,.8),
-    0 0 60px rgba(120,0,255,.45),
-    inset 0 0 30px rgba(200,80,255,.45);
+.welcome h2{
+ font-weight:400;
 }
 
-.energy-core::before {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border-radius: 50%;
-  border: 2px solid rgba(224,155,255,.8);
-  box-shadow:
-    0 0 12px rgba(190,60,255,.8),
-    inset 0 0 18px rgba(180,0,255,.45);
+.msg{
+ padding:13px 16px;
+ border-radius:16px;
+ max-width:88%;
+ line-height:1.55;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
 
-.energy-core::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  border: 1px solid rgba(190,70,255,.55);
-  box-shadow: 0 0 18px rgba(145,0,255,.4);
+.user{
+ background:linear-gradient(135deg,#7028a8,#492078);
+ border:1px solid #bd80ff55;
+ align-self:flex-end;
 }
 
-/* BRIGHT CENTER */
-
-.core-light {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  z-index: 4;
-
-  background:
-    radial-gradient(circle at 50% 45%,
-      #ffffff 0%,
-      #fff1ff 12%,
-      #e7a4ff 27%,
-      #b83aff 48%,
-      #6800c8 75%,
-      #17002e 100%);
-
-  box-shadow:
-    0 0 15px #e9aaff,
-    0 0 35px #b000ff,
-    0 0 65px rgba(145,0,255,.9);
+.ai{
+ background:#211333dd;
+ border:1px solid #a855f755;
+ align-self:flex-start;
 }
 
-/* STATIC ORBITAL RINGS */
-
-.orbit {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  border: 1px solid rgba(198,80,255,.75);
-  box-shadow:
-    0 0 8px rgba(180,0,255,.5),
-    inset 0 0 8px rgba(180,0,255,.15);
+#bottom{
+ width:100%;
+ padding:13px;
+ display:flex;
+ gap:8px;
+ align-items:center;
+ background:#10091beF;
+ border-top:1px solid #a855f744;
+ backdrop-filter:blur(15px);
 }
 
-.orbit-one {
-  width: 510px;
-  height: 105px;
-  transform: rotate(-7deg);
-  border-top-color: #e4a0ff;
-  border-bottom-color: rgba(160,0,255,.5);
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border-radius:14px;
+ border:1px solid #8752b8;
+ background:#170d25;
+ color:white;
+ outline:none;
 }
 
-.orbit-two {
-  width: 390px;
-  height: 90px;
-  transform: rotate(8deg);
-  border-left-color: rgba(180,50,255,.8);
-  border-right-color: rgba(220,130,255,.9);
+input:focus{
+ border-color:#d8b4fe;
+ box-shadow:0 0 12px #9333ea55;
 }
 
-.orbit-three {
-  width: 250px;
-  height: 175px;
-  transform: rotate(58deg);
-  border-color: rgba(175,60,255,.55);
+button{
+ border:1px solid #c084fc66;
+ border-radius:12px;
+ background:linear-gradient(135deg,#792db4,#46166e);
+ color:white;
+ padding:13px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.orbit-four {
-  width: 180px;
-  height: 180px;
-  border-color: rgba(210,125,255,.38);
+button:active{transform:scale(.96)}
+
+#status{
+ text-align:center;
+ color:#c084fc;
+ font-size:11px;
+ letter-spacing:2px;
+ padding:7px;
+ background:#10091beF;
 }
 
-/* PLANETARY HORIZON */
-
-.horizon {
-  position: absolute;
-  bottom: 0;
-  left: -10%;
-  width: 120%;
-  height: 72px;
-  border-radius: 50% 50% 0 0;
-  z-index: 1;
-
-  border-top: 3px solid #bf5aff;
-
-  background:
-    radial-gradient(ellipse at 50% 0%,
-      rgba(160,0,255,.4),
-      rgba(60,0,100,.18) 50%,
-      transparent 75%);
-
-  box-shadow:
-    0 -5px 15px #a000ff,
-    0 -15px 35px rgba(150,0,255,.4),
-    inset 0 10px 30px rgba(130,0,255,.18);
-}
-
-.horizon::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 25%;
-  width: 50%;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(160,0,255,.3);
-  filter: blur(14px);
-}
-
-/* CHAT PANEL */
-
-#chat {
-  width: 100%;
-  max-width: 1140px;
-  flex: 1;
-  min-height: 65px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 22px;
-
-  border: 1px solid rgba(185,60,255,.8);
-  border-radius: 19px;
-
-  background:
-    linear-gradient(130deg,
-      rgba(17,3,39,.92),
-      rgba(5,0,19,.92));
-
-  box-shadow:
-    0 0 18px rgba(160,0,255,.3),
-    0 0 40px rgba(120,0,255,.13),
-    inset 0 0 25px rgba(130,0,255,.1);
-  backdrop-filter: blur(12px);
-}
-
-.welcome {
-  margin: auto 0;
-  padding: 0 5px;
-  text-align: left;
-  color: #e5d8f7;
-  line-height: 1.7;
-  font-size: 15px;
-}
-
-.welcome h2 {
-  font-size: 20px;
-  color: white;
-  margin-bottom: 3px;
-}
-
-.welcome h2 span {
-  color: #d65aff;
-  text-shadow: 0 0 12px #b000ff;
-}
-
-.msg {
-  max-width: 88%;
-  padding: 13px 16px;
-  border-radius: 14px;
-  font-size: 14px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg,#6500a8,#a000e8);
-  border: 1px solid #d36aff;
-}
-
-.ai {
-  align-self: flex-start;
-  background: rgba(45,12,76,.9);
-  border: 1px solid rgba(188,85,255,.6);
-}
-
-/* INPUT */
-
-#bottom {
-  width: 100%;
-  max-width: 1140px;
-  flex-shrink: 0;
-  display: flex;
-  gap: 10px;
-  padding: 12px 0;
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 17px 19px;
-  border: 1px solid #a800ff;
-  border-radius: 15px;
-  outline: none;
-  background: rgba(7,0,20,.95);
-  color: white;
-  font-size: 15px;
-  box-shadow: 0 0 12px rgba(160,0,255,.18);
-}
-
-input::placeholder {
-  color: #c6a3e2;
-}
-
-input:focus {
-  border-color: #df9aff;
-  box-shadow: 0 0 20px rgba(180,0,255,.35);
-}
-
-button {
-  padding: 0 25px;
-  border-radius: 15px;
-  border: 1px solid #e2a0ff;
-  background: linear-gradient(135deg,#7100d1,#bd25ff);
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow:
-    0 0 12px rgba(170,0,255,.8),
-    inset 0 0 10px rgba(255,255,255,.15);
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: wait;
-}
-
-/* FOOTER */
-
-footer {
-  flex-shrink: 0;
-  padding: 6px 5px 13px;
-  text-align: center;
-  color: #e0c0ff;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-shadow: 0 0 10px #a000ff;
-  position: relative;
-  z-index: 2;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width:600px) {
-  header {
-    height: 58px;
-    padding: 0 15px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .hero h1 {
-    font-size: 48px;
-    letter-spacing: 7px;
-  }
-
-  .hero p {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  .orb-area {
-    height: 190px;
-  }
-
-  .energy-core {
-    width: 130px;
-    height: 130px;
-  }
-
-  .core-light {
-    width: 48px;
-    height: 48px;
-  }
-
-  .orbit-one {
-    width: 340px;
-    height: 75px;
-  }
-
-  .orbit-two {
-    width: 280px;
-    height: 70px;
-  }
-
-  .orbit-three {
-    width: 175px;
-    height: 135px;
-  }
-
-  .orbit-four {
-    width: 150px;
-    height: 150px;
-  }
-
-  #chat {
-    padding: 14px;
-  }
-
-  #bottom {
-    gap: 7px;
-  }
-
-  input {
-    padding: 14px 11px;
-    font-size: 13px;
-  }
-
-  button {
-    padding: 0 17px;
-    font-size: 13px;
-  }
-
-  footer {
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-}
-
-@media(max-height:700px) {
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .orb-area {
-    height: 155px;
-  }
-
-  .energy-core {
-    transform: scale(.78);
-  }
+@media(max-width:500px){
+ .orb-area{width:200px;height:200px}
+ .core{width:110px;height:110px}
+ .orbit{width:185px}
+ .orbit.two{width:180px}
+ .orbit.three{width:155px;height:155px}
+ .brand{font-size:29px}
+ #bottom{padding:9px;gap:6px}
+ button{padding:12px 10px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="galaxy"></div>
-<div class="nebula"></div>
+<header>MY<span>AI</span> <span style="color:#c084fc">/ AETHER</span></header>
 
-<header>
-  <div class="logo">MY<span>AI</span></div>
-  <div class="status">SYSTEM ONLINE</div>
-</header>
+<div id="main">
 
-<main>
-
-  <section class="hero">
-    <h1>AETHER</h1>
-    <p>YOUR INTELLIGENT COMPANION</p>
-  </section>
-
-  <!-- PURPLE HOLOGRAPHIC ENERGY CORE -->
-
-  <section class="orb-area">
-
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
-    <div class="orbit orbit-three"></div>
-    <div class="orbit orbit-four"></div>
-
-    <div class="energy-core">
-      <div class="core-light"></div>
-    </div>
-
-    <div class="horizon"></div>
-
-  </section>
-
-  <!-- CHAT -->
-
-  <div id="chat">
-
-    <div class="welcome">
-      <h2>Welcome to <span>AETHER</span> ✨</h2>
-      Your personal AI assistant.<br>
-      Ask anything. Explore everything.
-    </div>
-
+ <section id="hero">
+  <div class="orb-area">
+   <div class="orbit"></div>
+   <div class="orbit two"></div>
+   <div class="orbit three"></div>
+   <div class="core"></div>
   </div>
 
-  <!-- MESSAGE INPUT -->
+  <h1 class="brand">AETHER</h1>
+  <div class="tagline">YOUR PERSONAL AI INTELLIGENCE</div>
+ </section>
 
-  <div id="bottom">
-
-    <input
-      id="message"
-      type="text"
-      placeholder="Message AETHER..."
-      autocomplete="off"
-    >
-
-    <button id="sendBtn" onclick="sendMessage()">
-      Send
-    </button>
-
+ <div id="chat">
+  <div class="welcome">
+   <h2>Welcome back.</h2>
+   <p>I am AETHER. How can I help you today?</p>
   </div>
+ </div>
 
-</main>
+</div>
 
-<footer>
-  POWERED BY INTELLIGENCE • AETHER AI
-</footer>
+<div id="status">AETHER SYSTEM READY</div>
 
-<!-- ORIGINAL NETLIFY AI CONNECTION -->
+<div id="bottom">
+ <input id="message" placeholder="Talk to AETHER..." />
+ <button onclick="startListening()" title="Voice input">🎙️</button>
+ <button onclick="sendMessage()">Send</button>
+ <button onclick="stopVoice()" title="Stop voice">⏹️</button>
+</div>
 
 <script>
+let recognition;
+let isListening = false;
 
-async function sendMessage() {
+function speak(text){
+ if(!("speechSynthesis" in window)) return;
 
-  const input = document.getElementById("message");
-  const chat = document.getElementById("chat");
-  const button = document.getElementById("sendBtn");
+ window.speechSynthesis.cancel();
 
-  const msg = input.value.trim();
+ const speech = new SpeechSynthesisUtterance(text);
+ speech.lang = "en-IN";
+ speech.rate = 1;
+ speech.pitch = 1;
 
-  if (!msg || button.disabled) return;
+ window.speechSynthesis.speak(speech);
+}
 
-  const welcome = chat.querySelector(".welcome");
-  if (welcome) welcome.remove();
+function stopVoice(){
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
 
-  const user = document.createElement("div");
-  user.className = "msg user";
-  user.textContent = msg;
+ if(recognition && isListening){
+  recognition.stop();
+ }
 
-  chat.appendChild(user);
+ document.getElementById("status").textContent =
+ "AETHER SYSTEM READY";
+}
 
-  input.value = "";
-  input.disabled = true;
-  button.disabled = true;
+function startListening(){
 
-  const ai = document.createElement("div");
-  ai.className = "msg ai";
-  ai.textContent = "AETHER is thinking...";
+ const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
 
-  chat.appendChild(ai);
-  chat.scrollTop = chat.scrollHeight;
+ if(!SpeechRecognition){
+  alert("Voice input is not supported. Please use Chrome.");
+  return;
+ }
 
-  try {
+ if(isListening && recognition){
+  recognition.stop();
+  return;
+ }
 
-    const response = await fetch(
-      "/.netlify/functions/chat",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: msg
-        })
-      }
-    );
+ recognition = new SpeechRecognition();
+ recognition.lang = "en-IN";
+ recognition.interimResults = false;
+ recognition.continuous = false;
 
-    const data = await response.json();
+ recognition.onstart = function(){
+  isListening = true;
+  document.getElementById("status").textContent =
+  "LISTENING...";
+ };
 
-    if (!response.ok) {
-      throw new Error(data.error || "AI error");
-    }
+ recognition.onresult = function(event){
+  const transcript = event.results[0][0].transcript;
+  document.getElementById("message").value = transcript;
+  sendMessage();
+ };
 
-    ai.textContent = data.reply || "No reply received.";
+ recognition.onerror = function(){
+  document.getElementById("status").textContent =
+  "VOICE INPUT ERROR";
+ };
 
-  } catch (error) {
+ recognition.onend = function(){
+  isListening = false;
 
-    ai.textContent = "AI connection failed: " + error.message;
-    console.error(error);
-
-  } finally {
-
-    input.disabled = false;
-    button.disabled = false;
-    input.focus();
-    chat.scrollTop = chat.scrollHeight;
-
+  if(document.getElementById("status").textContent === "LISTENING..."){
+   document.getElementById("status").textContent =
+   "AETHER SYSTEM READY";
   }
+ };
+
+ recognition.start();
+}
+
+async function sendMessage(){
+
+ const input = document.getElementById("message");
+ const chat = document.getElementById("chat");
+ const main = document.getElementById("main");
+ const msg = input.value.trim();
+
+ if(!msg) return;
+
+ const welcome = chat.querySelector(".welcome");
+ if(welcome) welcome.remove();
+
+ const user = document.createElement("div");
+ user.className = "msg user";
+ user.textContent = msg;
+ chat.appendChild(user);
+
+ input.value = "";
+
+ const ai = document.createElement("div");
+ ai.className = "msg ai";
+ ai.textContent = "AETHER is thinking...";
+ chat.appendChild(ai);
+
+ main.scrollTop = main.scrollHeight;
+
+ document.getElementById("status").textContent =
+ "PROCESSING REQUEST...";
+
+ try{
+
+  const response = await fetch(
+   "/.netlify/functions/chat",
+   {
+    method:"POST",
+    headers:{
+     "Content-Type":"application/json"
+    },
+    body:JSON.stringify({message:msg})
+   }
+  );
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "AI error");
+  }
+
+  const reply = data.reply || "No reply received.";
+
+  ai.textContent = reply;
+
+  speak(reply);
+
+  document.getElementById("status").textContent =
+  "AETHER SYSTEM READY";
+
+ }catch(error){
+
+  ai.textContent =
+  "AI connection failed: " + error.message;
+
+  document.getElementById("status").textContent =
+  "CONNECTION ERROR";
+
+  console.error(error);
+ }
+
+ main.scrollTop = main.scrollHeight;
 }
 
 document.getElementById("message")
-.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    sendMessage();
-  }
+.addEventListener("keydown",function(e){
+ if(e.key === "Enter"){
+  sendMessage();
+ }
 });
-
 </script>
 
 </body>
 </html>
+
 

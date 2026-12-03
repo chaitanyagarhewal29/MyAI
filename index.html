@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyAI - Your Personal AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0d1117;
+ color:white;
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+}
+header{
+ padding:18px;
+ background:#161b22;
+ border-bottom:1px solid #30363d;
+ font-size:23px;
+ font-weight:bold;
+ color:#58a6ff;
+}
+header span{color:white}
+#chat{
+ flex:1;
+ overflow-y:auto;
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+}
+.msg{
+ padding:13px 16px;
+ border-radius:15px;
+ max-width:85%;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
+.user{
+ background:#1f6feb;
+ align-self:flex-end;
+}
+.ai{
+ background:#21262d;
+ align-self:flex-start;
+}
+#bottom{
+ padding:15px;
+ background:#161b22;
+ display:flex;
+ gap:10px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #30363d;
+ background:#0d1117;
+ color:white;
+ outline:none;
+}
+button{
+ border:0;
+ border-radius:12px;
+ background:#238636;
+ color:white;
+ padding:0 20px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.welcome{
+ text-align:center;
+ margin:auto;
+ color:#c9d1d9;
+}
+</style>
+</head>
+<body>
+<header>✨ My<span>AI</span></header>
+
+<div id="chat">
+ <div class="welcome">
+  <h1>Welcome to MyAI</h1>
+  <p>Your personal AI assistant.</p>
+  <p>Ask me anything!</p>
+ </div>
+</div>
+
+<div id="bottom">
+ <input id="message" placeholder="Message MyAI..." />
+ <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const msg=input.value.trim();
+
+ if(!msg)return;
+
+ const welcome=chat.querySelector(".welcome");
+ if(welcome)welcome.remove();
+
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=msg;
+ chat.appendChild(user);
+
+ const ai=document.createElement("div");
+ ai.className="msg ai";
+ ai.textContent="Hello! I'm MyAI. My AI brain is not connected yet. Soon I'll be able to answer your questions!";
+ chat.appendChild(ai);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
